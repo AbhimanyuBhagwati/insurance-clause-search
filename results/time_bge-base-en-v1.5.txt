@@ -1,0 +1,2 @@
+bge-base-en-v1.5: adapter trained in 9.8s, 2304 KB, best epoch 8, dev MRR 0.661
+one claim: embed 7.3 ms, adapter and search 0.24 ms, bm25 0.10 ms

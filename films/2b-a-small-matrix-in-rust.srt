@@ -1,0 +1,200 @@
+1
+00:00:00,700 --> 00:00:05,917
+In part one, a tiny rule moved messages closer to the right policy clause.
+
+2
+00:00:05,917 --> 00:00:09,089
+Here is what that rule is, how we trained it,
+
+3
+00:00:09,089 --> 00:00:12,262
+and how to store millions of clauses cheaply.
+
+4
+00:00:13,666 --> 00:00:16,177
+An embedding is just a list of numbers.
+
+5
+00:00:16,177 --> 00:00:18,687
+Ours has three hundred and eighty-four.
+
+6
+00:00:18,687 --> 00:00:21,069
+Think of it as an address on the map.
+
+7
+00:00:21,449 --> 00:00:26,031
+The rule is a grid of three hundred and eighty-four by three hundred and
+
+8
+00:00:26,031 --> 00:00:30,485
+eighty-four numbers. Multiply, add the result to the original address,
+
+9
+00:00:30,485 --> 00:00:32,649
+and you get the corrected address.
+
+10
+00:00:33,029 --> 00:00:36,524
+The grid starts as all zeros. So before training,
+
+11
+00:00:36,524 --> 00:00:39,877
+it changes nothing. It can only earn its place.
+
+12
+00:00:41,266 --> 00:00:44,058
+Training works like a game. Show it a message.
+
+13
+00:00:44,058 --> 00:00:47,154
+It should pick the right clause out of all of them.
+
+14
+00:00:47,534 --> 00:00:50,159
+If it picks wrong, shift the grid slightly,
+
+15
+00:00:50,159 --> 00:00:52,539
+so that the right clause scores higher.
+
+16
+00:00:52,539 --> 00:00:54,126
+Then show it the next one.
+
+17
+00:00:54,506 --> 00:00:57,114
+We wrote the training by hand in Rust.
+
+18
+00:00:57,114 --> 00:01:00,203
+No Python, and no machine learning framework.
+
+19
+00:01:00,203 --> 00:01:02,400
+It runs on the normal processor.
+
+20
+00:01:03,800 --> 00:01:06,748
+We also watched how many examples it needs.
+
+21
+00:01:06,748 --> 00:01:08,600
+Twenty-five already helped.
+
+22
+00:01:08,979 --> 00:01:12,798
+A few hundred helped a lot, and the line was still climbing.
+
+23
+00:01:14,200 --> 00:01:17,140
+One detail matters a lot for a fair test.
+
+24
+00:01:17,140 --> 00:01:20,798
+Insurance policies copy paragraphs from each other,
+
+25
+00:01:20,798 --> 00:01:22,520
+sometimes word for word.
+
+26
+00:01:22,900 --> 00:01:26,920
+If one copy is in the training set and another is in the test,
+
+27
+00:01:26,920 --> 00:01:29,383
+the score looks better than it should.
+
+28
+00:01:29,383 --> 00:01:31,977
+So we grouped near copies into families,
+
+29
+00:01:31,977 --> 00:01:34,441
+and kept each family on one side only.
+
+30
+00:01:35,833 --> 00:01:39,730
+Now, storage. Normally each number takes thirty-two bits.
+
+31
+00:01:39,730 --> 00:01:43,833
+A million clauses would need about one and a half gigabytes.
+
+32
+00:01:44,213 --> 00:01:47,657
+With eight bits per number, it's a quarter of that,
+
+33
+00:01:47,657 --> 00:01:50,899
+and the accuracy is the same. With a single bit,
+
+34
+00:01:50,899 --> 00:01:55,221
+it's thirty-two times smaller, but accuracy falls to 58 percent.
+
+35
+00:01:55,601 --> 00:02:00,486
+There's a neat trick. Use the one-bit version to pick a hundred candidates
+
+36
+00:02:00,486 --> 00:02:04,050
+quickly. Then use the eight-bit version to order them.
+
+37
+00:02:04,050 --> 00:02:06,097
+You get the full accuracy back.
+
+38
+00:02:07,500 --> 00:02:10,288
+A bigger embedding model helps too.
+
+39
+00:02:10,288 --> 00:02:14,113
+It went from 65 to 79 percent with its own grid.
+
+40
+00:02:14,493 --> 00:02:19,339
+But look at this. The small model with a grid beats the big model without
+
+41
+00:02:19,339 --> 00:02:21,597
+one, and its map is half the size.
+
+42
+00:02:23,000 --> 00:02:28,244
+So is Rust always faster? No. Turning text into points is the heavy step,
+
+43
+00:02:28,244 --> 00:02:30,616
+and it runs on the graphics chip.
+
+44
+00:02:30,996 --> 00:02:35,702
+There, the Python library handled 339 texts a second,
+
+45
+00:02:35,702 --> 00:02:40,852
+and our Rust program 180. Python was almost twice as fast.
+
+46
+00:02:41,232 --> 00:02:43,736
+Rust used less than half the memory,
+
+47
+00:02:43,736 --> 00:02:47,631
+and it was ready in a fraction of a second instead of 6.
+
+48
+00:02:47,631 --> 00:02:52,709
+So use Rust for quick searches, and Python to process a big library once.
+
+49
+00:02:54,100 --> 00:02:57,008
+The clauses never had to be processed again.
+
+50
+00:02:57,008 --> 00:03:02,164
+Only the question moves. The paper and all the code are in the project folder.
+

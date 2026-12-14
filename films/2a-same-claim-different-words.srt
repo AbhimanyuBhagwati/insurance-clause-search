@@ -1,0 +1,192 @@
+1
+00:00:00,700 --> 00:00:05,263
+You tell your insurance company that your basement filled with water.
+
+2
+00:00:05,263 --> 00:00:09,561
+Somewhere in the policy, one paragraph decides what happens next.
+
+3
+00:00:09,561 --> 00:00:11,942
+Finding it is harder than it sounds.
+
+4
+00:00:13,333 --> 00:00:16,832
+You say: my basement filled with water when the river came up.
+
+5
+00:00:17,212 --> 00:00:20,924
+The policy says: direct physical loss by or from flood.
+
+6
+00:00:20,924 --> 00:00:25,041
+It's about the same thing, but the two share almost no words.
+
+7
+00:00:25,421 --> 00:00:28,877
+So a search that matches words has very little to match.
+
+8
+00:00:30,266 --> 00:00:32,890
+Modern search tries to get around this.
+
+9
+00:00:32,890 --> 00:00:37,128
+A model turns every paragraph into a point on a map of meaning.
+
+10
+00:00:37,128 --> 00:00:40,357
+Texts with similar meanings land close together.
+
+11
+00:00:40,737 --> 00:00:44,884
+Your message becomes a point too. The search returns the paragraphs
+
+12
+00:00:44,884 --> 00:00:45,750
+nearest to it.
+
+13
+00:00:46,130 --> 00:00:49,323
+But these models learned from ordinary web pages.
+
+14
+00:00:49,323 --> 00:00:53,949
+They have seen little of how a farmer's text message connects to a crop
+
+15
+00:00:53,949 --> 00:00:58,120
+insurance rule. So your point lands in slightly the wrong place.
+
+16
+00:00:59,533 --> 00:01:05,560
+We tested this with 3,749 real paragraphs from American flood and crop
+
+17
+00:01:05,560 --> 00:01:09,349
+insurance. An AI wrote each situation twice.
+
+18
+00:01:09,349 --> 00:01:13,741
+Once in the policy's words. Once in everyday words.
+
+19
+00:01:14,121 --> 00:01:19,417
+With the policy's words, matching keywords found the right paragraph in
+
+20
+00:01:19,417 --> 00:01:22,102
+its top five 89 percent of the time.
+
+21
+00:01:22,102 --> 00:01:24,489
+With everyday words, 49 percent.
+
+22
+00:01:24,869 --> 00:01:28,871
+The meaning map did a bit better, but it also dropped.
+
+23
+00:01:28,871 --> 00:01:30,501
+From 90 percent to 59.
+
+24
+00:01:31,900 --> 00:01:34,167
+Here is the fix. Leave the map alone,
+
+25
+00:01:34,167 --> 00:01:36,252
+and learn how to move the message.
+
+26
+00:01:36,632 --> 00:01:41,561
+We show a small program pairs of messages and the paragraphs they belong
+
+27
+00:01:41,561 --> 00:01:46,079
+to. It learns one rule for nudging any message toward where policy
+
+28
+00:01:46,079 --> 00:01:47,106
+language lives.
+
+29
+00:01:47,486 --> 00:01:50,366
+Then we test it on paragraphs it has never seen.
+
+30
+00:01:51,766 --> 00:01:57,470
+It worked. With everyday words, the right paragraph was in the top five 75
+
+31
+00:01:57,470 --> 00:01:59,937
+percent of the time, up from 59.
+
+32
+00:02:00,317 --> 00:02:03,188
+Training took about 4 seconds on a laptop.
+
+33
+00:02:03,188 --> 00:02:05,992
+The rule is smaller than one phone photo.
+
+34
+00:02:06,372 --> 00:02:08,970
+We also tried something more popular.
+
+35
+00:02:08,970 --> 00:02:13,956
+Asking a larger AI to rewrite each message in insurance language first.
+
+36
+00:02:13,956 --> 00:02:18,169
+It took seconds per message, and it didn't help in our test.
+
+37
+00:02:19,566 --> 00:02:23,748
+Then we made the test harder. A different AI wrote new messages,
+
+38
+00:02:23,748 --> 00:02:26,884
+in its own style, like quick texts from a phone.
+
+39
+00:02:27,264 --> 00:02:30,403
+The nudge still helped, but much less.
+
+40
+00:02:30,403 --> 00:02:32,469
+43 percent went up to 49.
+
+41
+00:02:32,849 --> 00:02:36,742
+So the rule learns two things. How policy language works,
+
+42
+00:02:36,742 --> 00:02:39,474
+and how the people in its examples talk.
+
+43
+00:02:39,474 --> 00:02:42,684
+Teach it with messages from your own customers.
+
+44
+00:02:44,100 --> 00:02:48,444
+Some honest limits. The test messages were written by an AI,
+
+45
+00:02:48,444 --> 00:02:53,658
+not by real customers. And finding the right paragraph isn't the same as
+
+46
+00:02:53,658 --> 00:02:57,134
+deciding a claim. A person should still do that.
+
+47
+00:02:58,533 --> 00:03:03,123
+So before you buy a bigger model, try teaching the one you have how your
+
+48
+00:03:03,123 --> 00:03:04,080
+customers talk.
+

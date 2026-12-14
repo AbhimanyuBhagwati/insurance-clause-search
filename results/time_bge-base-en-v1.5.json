@@ -1,0 +1,7 @@
+{
+  "adapter_apply_us": 32.20695205,
+  "adapter_train_s": 9.827571167,
+  "bm25_ms": 0.0984165,
+  "embed_ms": 7.287688,
+  "search_ms": 0.237625
+}

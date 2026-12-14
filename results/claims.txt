@@ -1,0 +1,28 @@
+  200/1200 llm calls
+  400/1200 llm calls
+  600/1200 llm calls
+  800/1200 llm calls
+  1000/1200 llm calls
+  1200/1200 llm calls
+1200 claims in 1177s
+1152 usable; word overlap with the clause: close 0.42, plain 0.18
+
+CLAUSE (i) You must select the additional price election or amount of insurance on or before the sales closing date for the insured crop. (2) You may change to another plan of insurance or change your coverage level, amount of insurance or percentage of the price ele
+CLOSE  I selected the additional price election for my soybean crop at the time of sale, and later, before the sale closing date, I submitted written notice to change to a higher coverage level for next year's corn crop.
+PLAIN  I picked the extra price protection for my soybeans when I sold them last month, and then a few weeks before the sale, I called the insurance office and told them I wanted more coverage for next year’s corn crop.
+
+CLAUSE (b) A crop which will NOT be insured will include, but will not be limited to, any crop: (4) Planted following the same crop on the same acreage and the first planting of the crop has been harvested in the same crop year unless specifically permitted by the Cr
+CLOSE  The second planting of grain sorghum on this acreage is not insurable because the same crop was previously planted and harvested on the same land during the current crop year, and no exception was granted under the crop provisions.
+PLAIN  I planted grain sorghum again this spring on my 10-acre field after already growing and harvesting sorghum here last month. Since I didn’t get permission to do a second planting, my crop won’t be covered under the insurance.
+
+CLAUSE (i) That is abandoned; (ii) Put to another use without our consent; (iii) That is damaged solely by uninsured causes; (iv) For which you fail to provide acceptable production records; or
+CLOSE  The crop was officially abandoned when we stopped harvesting and notified the insurer, and the field was later plowed under for non-agricultural use without our consent. The crop was deemed abandoned and not eligible for settlement under the policy terms.
+PLAIN  We stopped picking the sweet corn and just let it rot in the field, then we used a tractor to plow it under to make room for a new garden. We didn’t tell anyone we were doing it, and the corn was never saved or harvested, so we didn’t get any money for it.
+
+CLAUSE (b) In addition to the citrus fruit not insurable in section 8 of the Basic Provisions, we do not insure any citrus fruit: (3) Of “Meyer Lemons,” “Sour Oranges,” or “Clementines”;
+CLOSE  The claim for my 2024 citrus crop does not include any Meyer Lemons, Sour Oranges, or Clementines, as these varieties are excluded under the policy's crop coverage provisions.
+PLAIN  I grew a mix of citrus trees this season, and I’m trying to get a payout for my lemons and oranges, but I didn’t plant any Meyer Lemons, Sour Oranges, or Clementines—those kinds aren’t covered, even though I had a few of them in the backyard.
+
+CLAUSE In accordance with section 8 of the Basic Provisions (§ 457.8), the crop insured will be all the peaches in the county for which a premium rate is provided by the actuarial documents: (a) In which you have a share; (b) That are grown on tree varieties that: (1
+CLOSE  The peaches I grow in my 10-acre orchard, which include both 'Bing' and 'Lapins' varieties, are insured because they were commercially available when planted, require a chilling period suitable for this region, are on rootstocks adapted to local soil, and were grown on trees that have reached at least the fourth leaf year. The orchard passed inspection and is designated for fresh peach production, so all the peaches—
+PLAIN  I have a peach orchard with about 200 trees, mostly Bing and Lapin peaches, that I planted in 2020. The trees are on roots that work well here, they need winter chill to grow right, and they’ve been growing for over three years now. I’m growing them for fresh eating, and the trees are healthy and inspected—so all the peaches I’m harvesting this year are covered.

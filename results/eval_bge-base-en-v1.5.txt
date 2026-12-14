@@ -1,0 +1,28 @@
+bge-base-en-v1.5: adapter trained in 16.9s, 2304 KB, best epoch 8, dev MRR 0.661
+one claim: embed 120.6 ms, adapter and search 0.27 ms, bm25 0.10 ms
+  200/381 llm calls
+
+CLOSE wording, 381 held-out claims, rewrite p50 3022 ms at 16 concurrent
+  bm25                R@1 0.740  R@5 0.892 [0.861, 0.924]  MRR 0.803  | R@5 vs dense -0.047 [-0.079, -0.016]
+  dense               R@1 0.753  R@5 0.940 [0.916, 0.963]  MRR 0.836  | R@5 vs dense +0.000 [+0.000, +0.000]
+  hybrid              R@1 0.798  R@5 0.934 [0.908, 0.958]  MRR 0.860  | R@5 vs dense -0.005 [-0.029, +0.018]
+  dense+adapter       R@1 0.803  R@5 0.955 [0.932, 0.974]  MRR 0.871  | R@5 vs dense +0.016 [-0.005, +0.039]
+  hybrid+adapter      R@1 0.806  R@5 0.948 [0.924, 0.969]  MRR 0.867  | R@5 vs dense +0.008 [-0.018, +0.031]
+  dense+rewrite       R@1 0.740  R@5 0.921 [0.892, 0.948]  MRR 0.820  | R@5 vs dense -0.018 [-0.042, +0.003]
+  rewrite+adapter     R@1 0.751  R@5 0.958 [0.937, 0.976]  MRR 0.844  | R@5 vs dense +0.018 [-0.008, +0.045]
+  adapter int8        R@1 0.798  R@5 0.955 [0.932, 0.974]  MRR 0.869  | R@5 vs dense +0.016 [-0.005, +0.039]
+  adapter 1-bit       R@1 0.625  R@5 0.916 [0.887, 0.942]  MRR 0.751  | R@5 vs dense -0.024 [-0.055, +0.008]
+  adapter 1-bit+int8  R@1 0.798  R@5 0.955 [0.932, 0.974]  MRR 0.869  | R@5 vs dense +0.016 [-0.005, +0.039]
+  200/381 llm calls
+
+PLAIN wording, 381 held-out claims, rewrite p50 2896 ms at 16 concurrent
+  bm25                R@1 0.302  R@5 0.488 [0.436, 0.538]  MRR 0.391  | R@5 vs dense -0.163 [-0.218, -0.105]
+  dense               R@1 0.391  R@5 0.651 [0.601, 0.698]  MRR 0.507  | R@5 vs dense +0.000 [+0.000, +0.000]
+  hybrid              R@1 0.388  R@5 0.627 [0.577, 0.675]  MRR 0.503  | R@5 vs dense -0.024 [-0.068, +0.024]
+  dense+adapter       R@1 0.486  R@5 0.787 [0.745, 0.827]  MRR 0.621  | R@5 vs dense +0.136 [+0.092, +0.184]
+  hybrid+adapter      R@1 0.465  R@5 0.703 [0.656, 0.748]  MRR 0.577  | R@5 vs dense +0.052 [+0.003, +0.102]
+  dense+rewrite       R@1 0.409  R@5 0.633 [0.583, 0.680]  MRR 0.512  | R@5 vs dense -0.018 [-0.050, +0.016]
+  rewrite+adapter     R@1 0.428  R@5 0.735 [0.688, 0.777]  MRR 0.565  | R@5 vs dense +0.084 [+0.037, +0.131]
+  adapter int8        R@1 0.486  R@5 0.787 [0.745, 0.827]  MRR 0.622  | R@5 vs dense +0.136 [+0.092, +0.181]
+  adapter 1-bit       R@1 0.375  R@5 0.638 [0.588, 0.682]  MRR 0.505  | R@5 vs dense -0.013 [-0.063, +0.037]
+  adapter 1-bit+int8  R@1 0.486  R@5 0.780 [0.735, 0.819]  MRR 0.618  | R@5 vs dense +0.129 [+0.084, +0.173]

@@ -1,0 +1,12 @@
+bge-small-en-v1.5: adapter trained in 4.7s, 576 KB, best epoch 15, dev MRR 0.526
+one claim: embed 4.6 ms, adapter and search 0.13 ms, bm25 0.09 ms
+
+PLAIN wording, 381 held-out claims
+  bm25                R@1 0.202  R@5 0.370 [0.323, 0.423]  MRR 0.287  | R@5 vs dense -0.055 [-0.108, -0.005]
+  dense               R@1 0.205  R@5 0.425 [0.375, 0.475]  MRR 0.310  | R@5 vs dense +0.000 [+0.000, +0.000]
+  hybrid              R@1 0.247  R@5 0.467 [0.417, 0.517]  MRR 0.358  | R@5 vs dense +0.042 [+0.003, +0.081]
+  dense+adapter       R@1 0.207  R@5 0.486 [0.436, 0.538]  MRR 0.334  | R@5 vs dense +0.060 [+0.016, +0.105]
+  hybrid+adapter      R@1 0.286  R@5 0.517 [0.465, 0.567]  MRR 0.399  | R@5 vs dense +0.092 [+0.045, +0.139]
+  adapter int8        R@1 0.207  R@5 0.491 [0.441, 0.543]  MRR 0.334  | R@5 vs dense +0.066 [+0.024, +0.108]
+  adapter 1-bit       R@1 0.139  R@5 0.310 [0.265, 0.357]  MRR 0.225  | R@5 vs dense -0.115 [-0.163, -0.071]
+  adapter 1-bit+int8  R@1 0.210  R@5 0.501 [0.451, 0.551]  MRR 0.335  | R@5 vs dense +0.076 [+0.031, +0.121]

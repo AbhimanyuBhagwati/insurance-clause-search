@@ -1,0 +1,2 @@
+bge-small-en-v1.5: adapter trained in 4.1s, 576 KB, best epoch 15, dev MRR 0.526
+one claim: embed 4.9 ms, adapter and search 0.13 ms, bm25 0.10 ms

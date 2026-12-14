@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage{style}
+\input{numbers}
+\title{\bfseries Same Claim, Different Words: Teaching Search to\\Match Everyday Language to Policy Clauses}
+\author{Abhimanyu Bhagwati}\date{\paperdate}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+A policyholder says ``my basement filled with water.'' The policy says ``direct physical loss by or from flood.'' We measure how much this gap costs a clause search engine and how cheaply it can be closed. From \policies public United States flood and crop insurance policies we take \clauses clauses. For \usable of them a language model writes the same situation twice, once in the policy's words and once in everyday words. Changing only the wording cuts keyword search from \bmClose\% to \bmPlain\% of claims with the right clause in the top five, and a general embedding model from \deClose\% to \dePlain\%. A single matrix applied to the query vector, trained in \trainS seconds on a laptop CPU from \ntrain example situations, recovers much of the loss: \adPlain\% on unseen clauses (\dS points, 95\% interval \dSci). The policies are never re-embedded. Asking a language model to rewrite each claim in legal terms, a common and much slower remedy, gives no measurable gain here (\rwS points, \rwSci). On messages that a different, larger model wrote in a different style, the gain is smaller, \shSd points \shSci.
+\end{abstract}
+
+\section{Introduction}
+Insurance search has an unusual vocabulary problem. Policies are written by lawyers and claims are written by people who are having a bad week. Embedding models~\cite{reimers2019sbert,xiao2023bge} are meant to bridge such gaps, but they are trained on general web text and not on the pairing of a farmer's message with a paragraph of federal crop insurance rules.
+
+We ask three questions. How much accuracy is lost when only the wording of a claim changes? How little training closes the gap? And what does the answer cost in time and memory? Our contributions are:
+\begin{itemize}
+\item A paired test. Each situation is written twice, so the difference between the two versions measures mainly wording. Training and test clauses share no near-duplicates.
+\item Evidence that a query-side linear adapter of \kbS\,KB helps three different embedding models by \dB to \dL points in recall at five.
+\item A small Rust implementation that covers parsing, embedding, training, search, and evaluation in one program, and a negative result for query rewriting.
+\end{itemize}
+
+\section{Related work}
+BEIR~\cite{thakur2021beir} showed that dense retrievers often lose to keyword search outside their training domain. One remedy is synthetic training data: InPars~\cite{bonifacio2022inpars} uses a language model to write queries for existing documents. Another is to change the query at search time. HyDE~\cite{gao2022hyde} writes a hypothetical answer and embeds it, and query2doc~\cite{wang2023query2doc} appends generated text to the query. We borrow the first idea for training and test a simple form of the second. Training a linear map on top of frozen embeddings is an established practice; our contribution is the paired measurement and its cost, not the technique.
+
+\section{Method}
+\paragraph{Corpus.} The Standard Flood Insurance Policy and the federal crop insurance provisions are public law, published as XML. We split them at their own list structure into \clauses clauses from \policies policies. A clause longer than 220 words is divided at the next list level and keeps its opening sentence. Crop policies repeat each other, so clauses with at least 60\% three-word overlap are grouped into \families families. Returning any member of the right family counts as correct, because the texts say the same thing.
+
+\paragraph{Paired claims.} Qwen3-4B-Instruct~\cite{yang2025qwen3}, served locally with vLLM~\cite{kwon2023vllm}, reads one clause and invents a situation that it decides. It describes the situation in the clause's terms (``close'') and in everyday words (``plain''). On average \ovClose of the content words in the close version also occur in the clause, against \ovPlain in the plain version. We sample one clause per family and divide families into \ntrain for training, \ndev for choosing the stopping point, and \ntest for testing.
+
+\paragraph{Adapter.} Let $q$ be the embedding of a claim. We search with
+\[q'=\frac{q+Wq}{\lVert q+Wq\rVert},\]
+where $W$ starts at zero, so that an untrained adapter changes nothing. $W$ is trained with a softmax over all clauses, so every wrong clause serves as a negative example. Right answers are all members of the clause family. Training uses both versions of each situation, Adam, weight decay, and early stopping on the development set. Gradients are written by hand and run on the CPU. Because only the query changes, an existing clause index stays valid.
+
+\paragraph{Systems.} \emph{Keywords} is BM25. \emph{Embeddings} is an exact dot-product search. \emph{Both} joins the two rankings by reciprocal rank. \emph{Rewrite} asks the same language model to restate the claim in policy language and adds the two query vectors. Intervals are 95\% bootstrap intervals over test claims, and differences are paired.
+
+\section{Results}
+\subsection{The wording gap}
+\fig{figs/gap}{fig:gap}{The same \ntest test situations in two wordings. Every system loses accuracy when only the words change.}
+\Cref{fig:gap,tab:main} show the effect. With policy wording, keyword search is as good as bge-small. With everyday wording, it finds the right clause in the top five for fewer than half of the claims. Embeddings lose less, but the drop is still \deClose\% to \dePlain\% for bge-small. Joining keywords and embeddings helps the weaker models and does not help bge-base on everyday wording, because by then the keyword ranking is mostly noise.
+
+\subsection{A small matrix closes much of the gap}
+The adapter raises recall at five on everyday wording by \dS points for bge-small \dSci, \dB for bge-base \dBci, and \dL for MiniLM \dLci. It also helps on policy wording, so nothing is traded away on this test. The best overall result is bge-base with the adapter: \bAd\% in the top five and \bAdOne\% at rank one. bge-small with the adapter is better than bge-base without it, at half the vector size.
+
+\begin{table}[t]\centering\small\input{figs/main}\caption{Percent of test claims with the right clause at rank 1 and in the top 5.}\label{tab:main}\end{table}
+
+\fig[.62]{figs/curve}{fig:curve}{Recall on everyday wording against the number of training situations (bge-small, three random samples per size).}
+\Cref{fig:curve} shows how little data is needed. With 25 situations recall rises from \cvBase\% to \cvA\%; with 100 it reaches \cvB\%; with all of them \cvC\%. The curve has not flattened, so more examples should help further.
+
+\subsection{Rewriting did not pay}
+Rewriting the claim into policy language changes recall by \rwS points for bge-small \rwSci and \rwB for bge-base \rwBci. The intervals include zero. A 4-billion-parameter model often produces fluent insurance language about the wrong provision. The rewrite also needs a language-model call, which takes seconds under load, where the adapter takes microseconds. We tested one prompt and one model, so this does not rule out rewriting in general.
+
+\subsection{Messages from a different writer}
+\begin{table}[t]\centering\small\input{figs/shift}\caption{Percent of \shN messages from a different writer with the right clause at rank 1 and in the top 5. The adapters are the same as in \cref{tab:main}.}\label{tab:shift}\end{table}
+Training and test claims above come from the same model and the same prompt, so the adapter might learn that writer's habits instead of the gap itself. As a harder test, a different model (Qwen3-30B-A3B) wrote a new text message for every test clause. Its instructions were different: invent an event of its own and write as if texting an insurance agent. The messages share \shOv of their content words with the clause.
+
+Every system does worse on them (\cref{tab:shift}). The adapter still helps, by \shSd points for bge-small \shSci, \shBd for bge-base \shBci, and \shLd for MiniLM \shLci, but this is at most half of its gain on the first test set. So part of what it learned is general and part belongs to the writer it was trained on. Anyone who uses this method should train it on messages from the people who will send them. Joining keywords with the adapted embeddings gives the best recall for the two smaller models here.
+
+\section{Cost}
+\begin{table}[t]\centering\small\input{figs/bits}\caption{Recall at five on everyday wording when clause vectors are compressed after the adapter is trained. Sizes are arithmetic, not measurements.}\label{tab:bits}\end{table}
+Training takes \trainS seconds for 384 dimensions and \trainB seconds for 768 on 14 CPU cores. The matrix is \kbS\,KB or \mbB\,MB. Applied to one query, it costs \appS microseconds for 384 dimensions and \appB for 768, against \embS and \embB milliseconds to embed the query itself. The program needs no Python, no training framework, and no GPU for training.
+
+\Cref{tab:bits} shows that clause vectors can be stored in 8 bits with no loss. One-bit vectors alone lose as much as the adapter gains, but used as a first pass, with the top 100 rescored in 8 bits, they match the full result. Our \clauses clauses fit in memory in any format. The difference matters at a larger scale: one million 384-dimensional clauses need 1.54\,GB in 32 bits, and 0.38\,GB in 8 bits.
+
+\begin{table}[t]\centering\small\begin{tabular}{lrrrr}\toprule & \multicolumn{2}{c}{GPU, 16 bits} & \multicolumn{2}{c}{CPU, 32 bits}\\ & texts/s & peak MB & texts/s & peak MB\\\midrule Rust (candle) & \rgRate & \rgMem & \rcRate & \rcMem\\ Python (sentence-transformers) & \pgRate & \pgMem & \pcRate & \pcMem\\\bottomrule\end{tabular}\caption{Embedding 4,000 texts with bge-small on an otherwise idle machine. GPU rows are the median of three runs; CPU rows are one run.}\label{tab:embed}\end{table}
+Rust does not win everywhere. Embedding the clauses is the one heavy step, and there the Python library is faster: \pgRate texts per second against \rgRate on the GPU, and \pcRate against \rcRate on the CPU (\cref{tab:embed}). Both run the same model, and the difference is in the matrix kernels underneath, where PyTorch is more mature. On the GPU the Rust program uses \rgMem\,MB of memory against \pgMem\,MB, and starts in \rgStart seconds against \pgStart, which matters for a command that embeds one query and exits. For a large one-time index, Python is the better choice.
+
+\section{Limitations}
+The claims are written by a language model, not by policyholders. Reading a sample, we found them plausible but imperfect: some mention whether the loss was paid, which a real first message would not. Real messages are messier, and may concern several clauses or none. Each claim is scored against the one clause it was generated from, so other clauses that also apply count as errors; absolute numbers are therefore pessimistic. The corpus covers flood and crop insurance in the United States only. Finding a clause is also not the same as deciding a claim, and this system should not be used to do so.
+
+\section{Conclusion}
+Wording alone can halve the usefulness of a clause search. A matrix the size of a photograph, trained in seconds on a few hundred examples, recovers much of that loss without touching the index, if the examples sound like the people who will ask. For a different writer, the gain was at most half as large. Before adding a language model to every search, it is worth trying the matrix.
+
+\disclosure
+\bibliographystyle{unsrtnat}\bibliography{refs}
+\end{document}

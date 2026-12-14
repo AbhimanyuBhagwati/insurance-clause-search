@@ -1,0 +1,7 @@
+\begin{tabular}{lrrrrrr}\toprule
+& \multicolumn{4}{c}{384 dimensions} & \multicolumn{2}{c}{768 dimensions}\\ Clause vectors & bytes & GB per 1M & MiniLM & bge-small & bytes & bge-base\\\midrule
+32-bit & 1,536 & 1.54 & 70.3 & 75.3 & 3,072 & 78.7\\
+8-bit & 384 & 0.38 & 70.6 & 75.3 & 768 & 78.7\\
+1-bit & 48 & 0.05 & 54.6 & 58.0 & 96 & 63.8\\
+1-bit, then 8-bit for the top 100 & 432 & 0.43 & 70.6 & 75.3 & 864 & 78.0\\
+\bottomrule\end{tabular}

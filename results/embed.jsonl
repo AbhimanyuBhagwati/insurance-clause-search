@@ -1,0 +1,8 @@
+{"device":"metal","dtype":"f16","embed_s":22.26207725,"engine":"rust-candle","peak_rss_mb":295.108608,"startup_s":0.336880667,"texts":4000,"texts_per_s":179.67775221874228}
+{"engine": "sentence-transformers", "device": "mps", "dtype": "f16", "texts": 4000, "startup_s": 7.80063009262085, "embed_s": 11.796987056732178, "batch": 32, "texts_per_s": 339.0696269109936, "peak_rss_mb": 756.301824}
+{"device":"metal","dtype":"f16","embed_s":22.277241208,"engine":"rust-candle","peak_rss_mb":296.255488,"startup_s":0.166421917,"texts":4000,"texts_per_s":179.55544686401998}
+{"engine": "sentence-transformers", "device": "mps", "dtype": "f16", "texts": 4000, "startup_s": 5.590887784957886, "embed_s": 11.607100009918213, "batch": 32, "texts_per_s": 344.616656751645, "peak_rss_mb": 754.696192}
+{"device":"metal","dtype":"f16","embed_s":22.277258917,"engine":"rust-candle","peak_rss_mb":296.288256,"startup_s":0.161738666,"texts":4000,"texts_per_s":179.55530412889172}
+{"engine": "sentence-transformers", "device": "mps", "dtype": "f16", "texts": 4000, "startup_s": 5.590085983276367, "embed_s": 12.510152101516724, "batch": 32, "texts_per_s": 319.74031710733897, "peak_rss_mb": 753.238016}
+{"device":"cpu","dtype":"f32","embed_s":163.081107208,"engine":"rust-candle","peak_rss_mb":3512.418304,"startup_s":0.792152625,"texts":4000,"texts_per_s":24.527672570301135}
+{"engine": "sentence-transformers", "device": "cpu", "dtype": "f32", "texts": 4000, "startup_s": 5.530020236968994, "embed_s": 54.86986589431763, "batch": 32, "texts_per_s": 72.89975899894159, "peak_rss_mb": 1467.072512}

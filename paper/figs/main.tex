@@ -1,0 +1,18 @@
+\begin{tabular}{llrrrrrr}\toprule
+& & \multicolumn{2}{c}{MiniLM} & \multicolumn{2}{c}{bge-small} & \multicolumn{2}{c}{bge-base}\\ Wording & System & @1 & @5 & @1 & @5 & @1 & @5\\\midrule
+Policy & Keywords & 74.0 & 89.2 & 74.0 & 89.2 & 74.0 & 89.2\\
+Policy & Embeddings & 62.2 & 83.5 & 69.0 & 89.8 & 75.3 & 94.0\\
+Policy & Both & 74.0 & 90.3 & 76.9 & 92.4 & 79.8 & 93.4\\
+Policy & Embeddings + rewrite & 62.2 & 84.8 & 65.4 & 87.9 & 74.0 & 92.1\\
+Policy & Embeddings + adapter & 68.2 & 92.4 & 76.9 & 94.5 & 80.3 & 95.5\\
+Policy & Both + adapter & 76.9 & 94.2 & 80.3 & 94.0 & 80.6 & 94.8\\
+Policy & Rewrite + adapter & 66.1 & 92.7 & 73.8 & 93.7 & 75.1 & 95.8\\
+\midrule
+Everyday & Keywords & 30.2 & 48.8 & 30.2 & 48.8 & 30.2 & 48.8\\
+Everyday & Embeddings & 29.1 & 53.3 & 32.3 & 58.8 & 39.1 & 65.1\\
+Everyday & Both & 36.7 & 63.8 & 37.3 & 61.7 & 38.8 & 62.7\\
+Everyday & Embeddings + rewrite & 33.3 & 55.4 & 34.9 & 59.8 & 40.9 & 63.3\\
+Everyday & Embeddings + adapter & 39.4 & 70.3 & 43.8 & 75.3 & 48.6 & 78.7\\
+Everyday & Both + adapter & 42.3 & 69.0 & 44.9 & 69.6 & 46.5 & 70.3\\
+Everyday & Rewrite + adapter & 36.7 & 69.8 & 40.9 & 73.2 & 42.8 & 73.5\\
+\bottomrule\end{tabular}
